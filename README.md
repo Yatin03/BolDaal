@@ -50,45 +50,26 @@
 ## Requirements
 
 - A Mac with Apple silicon, running macOS 26 or later
-- [Xcode](https://apps.apple.com/app/xcode/id497799835) 26 or later, to build the app
 - Apple Intelligence turned on, for text cleanup and meeting summaries. Dictation and transcripts work without it.
 
 Developed and tested on an M4 Pro with macOS 27.
 
 ## Installation
 
-There is no prebuilt download yet, so you build the app yourself.
+**1. Download and install**
 
-**1. Get the code**
+1. Download [**BolDaal.dmg**](https://github.com/Yatin03/BolDaal/releases/latest/download/BolDaal.dmg).
+2. Open it and drag BolDaal onto the Applications folder.
+3. Open BolDaal from Applications. macOS says it cannot verify the app, so choose **Done**.
+4. Go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway** next to BolDaal. You only do this once per download.
 
-```bash
-git clone https://github.com/Yatin03/BolDaal.git
-cd BolDaal
-```
+macOS shows this warning because BolDaal is not notarized by Apple, which requires a paid developer account. If you prefer, [build it from source](#build-from-source) instead. Some company-managed Macs block apps like this completely.
 
-**2. Create a signing certificate** (once, recommended)
-
-```bash
-zsh make-cert.sh
-```
-
-This adds a self-signed certificate called "BolDaal Dev" to your login keychain. Without it, macOS asks for every permission again each time you rebuild.
-
-**3. Build and install**
-
-```bash
-zsh build.sh
-cp -R build/BolDaal.app /Applications/
-open /Applications/BolDaal.app
-```
-
-If macOS asks whether `codesign` may use the key, choose **Always Allow**. BolDaal then appears as a waveform icon in the menu bar.
-
-**4. Free up the Fn key**
+**2. Free up the Fn key**
 
 In **System Settings → Keyboard**, set **Press 🌐 key to** to **Do Nothing**.
 
-**5. Allow permissions**
+**3. Allow permissions**
 
 macOS asks for these as they are needed. You can change them in **System Settings → Privacy & Security**, and notifications in **System Settings → Notifications**.
 
@@ -135,7 +116,7 @@ Wear headphones in meetings. Otherwise your microphone also picks up the other p
 
 | Problem | Try this |
 |---|---|
-| Fn does nothing | Check step 4, then turn BolDaal off and on under **Accessibility** and reopen it |
+| Fn does nothing | Check that **Press 🌐 key to** is set to **Do Nothing**, then turn BolDaal off and on under **Accessibility** and reopen it |
 | "No call audio heard yet" | Allow BolDaal under **Screen & System Audio Recording** |
 | No notifications | Turn on **Allow Notifications** for BolDaal, and check Focus mode |
 | Summary failed | Turn on Apple Intelligence, then choose **Summarize** in the meeting |
@@ -149,6 +130,23 @@ To see what the app is doing (this log never contains your text):
 ## Uninstall
 
 Quit BolDaal, then move `/Applications/BolDaal.app` to the Trash. To remove your data too, delete `~/Library/Application Support/BolDaal`. The speaker model is in `~/Library/Application Support/FluidAudio/Models/speaker-diarization`.
+
+## Build from source
+
+You need [Xcode](https://apps.apple.com/app/xcode/id497799835) 26 or later.
+
+```bash
+git clone https://github.com/Yatin03/BolDaal.git
+cd BolDaal
+zsh make-cert.sh   # once
+zsh build.sh
+cp -R build/BolDaal.app /Applications/
+open /Applications/BolDaal.app
+```
+
+`make-cert.sh` adds a self-signed certificate called "BolDaal Dev" to your login keychain. Without it, macOS asks for every permission again each time you rebuild. If macOS asks whether `codesign` may use the key, choose **Always Allow**.
+
+To package a DMG, run `zsh dmg.sh`.
 
 ## Development
 
