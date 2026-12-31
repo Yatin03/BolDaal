@@ -4,11 +4,9 @@
 
 <h1 align="center">BolDaal</h1>
 
-<p align="center"><em>Bol daal</em> is Hindi for “just say it”.</p>
-
 <p align="center">
-  Private dictation and meeting notes for macOS, in English, Hindi and Hinglish.<br>
-  Free, open source, and processed entirely on your Mac.
+  <strong>Private dictation and meeting notes for macOS.</strong><br>
+  English, Hindi and Hinglish. Free, open source, and processed entirely on your Mac.
 </p>
 
 <p align="center">
@@ -21,27 +19,23 @@
   <img src="docs/meetings.png" width="820" alt="A meeting in BolDaal, with its summary, decisions, action items and a transcript labelled by speaker">
 </p>
 
+*Bol daal* is Hindi for "just say it".
+
 ## Features
 
-**Dictation**
-
-- Double-tap <kbd>Fn</kbd> in any app, speak, then tap <kbd>Fn</kbd> once. The text is pasted where your cursor is.
-- See your words live while you speak.
-- Mix Hindi and English freely. Hindi is written in Latin letters.
-- Filler words and self-corrections are cleaned up in English text.
-- Teach it names with a dictionary, and insert longer text with spoken snippets.
-
-**Meetings**
-
-- Microsoft Teams calls are recorded and transcribed automatically. Start any other call from the menu bar.
-- Your voice is labelled "Me". Everyone else becomes Speaker 1, 2, 3 and so on when the call ends.
-- Get a summary, decisions and action items after each call, and export them as Markdown.
-- Notifications tell you when transcription starts, stops, and when the summary is ready.
-
-**Dashboard**
-
-- Search your meetings and the last 30 days of dictations.
-- See words per day, speaking speed and most-used apps.
+| | |
+|---|---|
+| 🎙️ **Dictation** | Double-tap <kbd>Fn</kbd> in any app, speak, and the text is pasted at your cursor. |
+| 🌐 **Hindi and English** | Switches automatically. Hindi is written in Latin letters (Hinglish). |
+| 👀 **Live text** | See your words appear while you speak. |
+| 🧹 **Clean text** | Removes filler words, stutters and repeated words from English. |
+| 📖 **Dictionary and snippets** | Teach BolDaal names and spellings, and expand a short phrase into longer text. |
+| 🤝 **Meeting recording** | Microsoft Teams calls are recorded and transcribed automatically. Any other call starts from the menu bar. |
+| 🗣️ **Speaker labels** | Your voice is "Me". Everyone else becomes Speaker 1, 2, 3 and so on. |
+| 📝 **Summaries** | Each meeting gets a summary, decisions and action items. Copy them or export as Markdown. |
+| 📊 **Dashboard** | Words per day, speaking speed, most-used apps, and search across meetings and dictations. |
+| 🔔 **Notifications** | Get told when transcription starts, stops, and when the summary is ready. |
+| 🔒 **Private** | No account, no analytics, no cloud. Audio is never written to disk. |
 
 <p align="center">
   <img src="docs/overview.png" width="820" alt="The BolDaal overview page with word counts, a 14-day chart, most-used apps and recent meetings">
@@ -63,7 +57,7 @@ Developed and tested on an M4 Pro with macOS 27.
 3. Open BolDaal from Applications. macOS says it cannot verify the app, so choose **Done**.
 4. Go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway** next to BolDaal. You only do this once per download.
 
-macOS shows this warning because BolDaal is not notarized by Apple, which requires a paid developer account. If you prefer, [build it from source](#build-from-source) instead. Some company-managed Macs block apps like this completely.
+BolDaal is not notarized by Apple, because that requires a paid developer account. Some company-managed Macs block apps like this completely. If that happens, [build it from source](#build-from-source).
 
 **2. Free up the Fn key**
 
@@ -71,7 +65,7 @@ In **System Settings → Keyboard**, set **Press 🌐 key to** to **Do Nothing**
 
 **3. Allow permissions**
 
-macOS asks for these as they are needed. You can change them in **System Settings → Privacy & Security**, and notifications in **System Settings → Notifications**.
+macOS asks for each permission when it is needed. You can change them later in **System Settings → Privacy & Security**, and notifications in **System Settings → Notifications**.
 
 | Permission | Why it is needed |
 |---|---|
@@ -90,7 +84,7 @@ The first launch downloads Apple's speech model. The first meeting with other sp
 | Finish and paste | Tap <kbd>Fn</kbd> once |
 | Cancel | Press <kbd>Esc</kbd> |
 | Record a Teams call | Join it in the Teams desktop app. Recording starts after about 5 seconds. |
-| Record another call | Menu bar icon → **Start Meeting** |
+| Record any other call | Menu bar icon → **Start Meeting** |
 | Open the dashboard | Menu bar icon → **Open Dashboard…** |
 
 Wear headphones in meetings. Otherwise your microphone also picks up the other people and labels them "Me".
@@ -100,7 +94,7 @@ Wear headphones in meetings. Otherwise your microphone also picks up the other p
 
 ## Privacy
 
-- Speech recognition, speaker labels and summaries all run on your Mac. There is no account, no analytics and no cloud service.
+- Speech recognition, speaker labels and summaries all run on your Mac.
 - The internet is used only to download models from Apple and Hugging Face.
 - Audio is never written to disk. Call audio stays in memory until the speakers are labelled.
 - Dictations are deleted after 30 days. Meetings are kept until you delete them. Both are stored unencrypted in `~/Library/Application Support/BolDaal`, readable only by your user account.
@@ -110,6 +104,7 @@ Wear headphones in meetings. Otherwise your microphone also picks up the other p
 
 - Automatic recording works with the Teams desktop app, not Teams in a browser. If you join muted, it may not start until you unmute.
 - Speaker labels are less reliable in short calls, and a few words can go to the wrong person when speakers change.
+- English words spoken inside Hindi can be misheard.
 - Summaries can contain mistakes, so check them against the transcript.
 
 ## Troubleshooting
